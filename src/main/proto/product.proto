@@ -1,0 +1,28 @@
+// define as versoes da sintaxe
+syntax = "proto3";
+
+// Namespace do contrato
+package product;
+
+option java_multiple_files = true;
+
+// Pacote das classes Java geradas
+option java_package = "br.com.estudos.productgrpc.grpc";
+
+// Define estruturas de dados
+message ProductRequest {
+  string id = 1;
+}
+
+// Define estruturas de dados
+message ProductResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+}
+
+// Define o servico gRPC
+service ProductService {
+  // Define uma operação remota
+  rpc FindProduct(ProductRequest) returns (ProductResponse);
+}
